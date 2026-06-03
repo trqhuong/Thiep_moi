@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Lễ Tốt Nghiệp</title>
+    
+    <!-- Google Fonts: Playfair Display for headers, Montserrat for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas for Floating Confetti & Sparkles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Music Control Element -->
+    <div class="music-control" id="music-btn" title="Bật/Tắt âm nhạc">
+        <div class="music-disc">
+            <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </div>
+        <span class="music-text">Music Off</span>
+        <audio id="bg-music" loop preload="auto">
+            <source src="https://assets.mixkit.co/music/preview/mixkit-dreaming-big-31.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- PRELOADER SCREEN -->
+    <div class="preloader" id="preloader">
+        <div class="loader-content">
+            <div class="loader-cap">
+                <svg viewBox="0 0 24 24" class="cap-svg" fill="currentColor">
+                    <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2z"></path>
+                    <path d="M4.14 10.06v5.88c0 1.03.85 1.87 1.89 1.87h11.94c1.04 0 1.89-.84 1.89-1.87v-5.88l-7.86 3.57-7.86-3.57z"></path>
+                </svg>
+            </div>
+            <div class="loader-spinner"></div>
+            <p class="loader-text">Đang chuẩn bị thư mời...</p>
+        </div>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <div class="app-container">
+
+        <!-- SCREEN 1: THE INTERACTIVE 3D ENVELOPE -->
+        <section class="envelope-screen" id="envelope-screen">
+            <div class="envelope-wrapper">
+                <div class="envelope">
+                    <!-- Envelope Flap (Top triangle) -->
+                    <div class="envelope-flap"></div>
+                    
+                    <!-- Envelope Pocket (Left, Right, Bottom visual flaps) -->
+                    <div class="envelope-pocket"></div>
+                    
+                    <!-- Invitation Letter (Peek inside) -->
+                    <div class="envelope-letter-peek">
+                        <div class="peek-content">
+                            <span class="peek-title">GRADUATION</span>
+                            <span class="peek-subtitle">Lễ Tốt Nghiệp</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Wax Seal button in the center -->
+                    <div class="wax-seal" id="wax-seal-btn">
+                        <div class="wax-seal-inner">
+                            <svg viewBox="0 0 24 24" class="seal-icon" fill="currentColor">
+                                <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2z"></path>
+                                <path d="M4.14 10.06v5.88c0 1.03.85 1.87 1.89 1.87h11.94c1.04 0 1.89-.84 1.89-1.87v-5.88l-7.86 3.57-7.86-3.57z"></path>
+                            </svg>
+                        </div>
+                        <span class="seal-prompt">Chạm để mở</span>
+                    </div>
+                </div>
+                
+                <!-- Welcome floating text -->
+                <div class="envelope-instruction animate-bounce">
+                    <p class="inst-vn">Trân trọng kính mời quý khách</p>
+                    <p class="inst-en">You are cordially invited</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: THE INVITATION CONTENT (Fades in and slides up) -->
+        <main class="invitation-screen hidden" id="invitation-screen">
+            
+            <!-- Floating Navigation or Header decoration -->
+            <header class="card-header">
+                <div class="header-wreath">
+                    <svg viewBox="0 0 100 100" class="wreath-svg">
+                        <path d="M50 15 C30 15, 15 30, 15 50 C15 70, 30 85, 50 85 C70 85, 85 70, 85 50 C85 30, 70 15, 50 15 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4,4"></path>
+                    </svg>
+                </div>
+            </header>
+
+            <article class="invitation-card">
+                
+                <!-- GREETING SECTION -->
+                <section class="section section-intro text-center">
+                    <p class="gold-subtitle animate-on-scroll">TRÂN TRỌNG KÍNH MỜI</p>
+                    <h1 class="main-title animate-on-scroll">LỄ TỐT NGHIỆP</h1>
+                    <div class="divider animate-on-scroll">
+                        <span class="divider-line"></span>
+                        <svg viewBox="0 0 24 24" class="divider-cap" fill="currentColor">
+                            <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2z"></path>
+                        </svg>
+                        <span class="divider-line"></span>
+                    </div>
+                </section>
+
+                <!-- PORTRAIT PHOTO SECTION -->
+                <section class="section section-portrait animate-on-scroll">
+                    <div class="portrait-frame">
+                        <div class="portrait-glow"></div>
+                        <div class="portrait-img-container">
+                            <img src="graduation_portrait.png" alt="Ảnh Tốt Nghiệp" class="graduate-img">
+                        </div>
+                        <div class="portrait-sparkle s1">✦</div>
+                        <div class="portrait-sparkle s2">✦</div>
+                        <div class="portrait-sparkle s3">✦</div>
+                    </div>
+                    
+                    <!-- Graduate Name & Degree -->
+                    <div class="graduate-details text-center">
+                        <h2 class="graduate-name">NGUYỄN MINH KHANG</h2>
+                        <p class="graduate-degree">Cử nhân Kỹ thuật Phần mềm</p>
+                        <p class="graduate-quote">"Hành trình vạn dặm bắt đầu từ một bước chân."</p>
+                    </div>
+                </section>
+
+                <!-- COUNTDOWN TIMER SECTION -->
+                <section class="section section-countdown animate-on-scroll">
+                    <h3 class="section-title text-center">ĐẾM NGƯỢC ĐẾN BUỔI LỄ</h3>
+                    <div class="countdown-container" id="countdown">
+                        <div class="countdown-box">
+                            <span class="countdown-val" id="cd-days">00</span>
+                            <span class="countdown-lbl">Ngày</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="countdown-val" id="cd-hours">00</span>
+                            <span class="countdown-lbl">Giờ</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="countdown-val" id="cd-mins">00</span>
+                            <span class="countdown-lbl">Phút</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="countdown-val" id="cd-secs">00</span>
+                            <span class="countdown-lbl">Giây</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CEREMONY DETAILS SECTION -->
+                <section class="section section-details animate-on-scroll">
+                    <h3 class="section-title text-center">THÔNG TIN BUỔI LỄ</h3>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <div class="detail-info">
+                                <h4>Thời Gian</h4>
+                                <p>08:00 | Chủ Nhật</p>
+                                <p>Ngày 21 tháng 06 năm 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="detail-info">
+                                <h4>Địa Điểm</h4>
+                                <p>Hội trường lớn</p>
+                                <p>Trường Đại học Mở TP.HCM</p>
+                                <p class="text-muted">97 Võ Văn Tần, Quận 3, TP.HCM</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MAP & DIRECTIONS SECTION -->
+                <section class="section section-map animate-on-scroll">
+                    <h3 class="section-title text-center">BẢN ĐỒ CHỈ ĐƯỜNG</h3>
+                    <p class="section-subtitle text-center">Nhấn vào bản đồ hoặc nút bên dưới để mở điều hướng Google Maps</p>
+                    
+                    <div class="map-container">
+                        <!-- Embedded Styled Map (Google Maps standard for OU Vo Van Tan) -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.513251403062!2d106.68537537480486!3d10.771960989348126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1b80826645%3A0x6b4f74d021c327d5!2zOTcgVsO0IFbEg24gVOG6p24sIFBoxrDhu51uZyA2LCBRdeG6rW4gMywgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!2svi!2s!4v1717330000000!5m2!2svi!2s" 
+                            width="100%" 
+                            height="350" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="google-map-iframe">
+                        </iframe>
+                        <div class="map-overlay-button">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Trường+Đại+học+Mở+TP.HCM,+97+Võ+Văn+Tần,+Quận+3,+TP.HCM" target="_blank" class="btn btn-gold btn-ripple">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                                </svg>
+                                Chỉ đường trên Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PARKING LOTS GUIDE SECTION -->
+                <section class="section section-parking animate-on-scroll">
+                    <h3 class="section-title text-center">HƯỚNG DẪN BÃI GIỮ XE</h3>
+                    <p class="section-subtitle text-center">Thông tin bãi đỗ xe và lưu ý dành cho khách mời tham dự buổi lễ</p>
+                    
+                    <div class="parking-single-card">
+                        <div class="parking-header">
+                            <div class="parking-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                </svg>
+                            </div>
+                            <div class="parking-title-group">
+                                <h4>Địa điểm gửi xe dành cho khách mời</h4>
+                                <span class="badge badge-easy">Có chỉ dẫn</span>
+                            </div>
+                        </div>
+                        <ul class="parking-tips">
+                            <li>
+                                <span class="bullet">🏫</span>
+                                <span><strong>Bãi giữ xe Trường ĐH Mở TPHCM</strong>: Địa điểm gửi xe chính thức dành cho sinh viên và khách mời tham dự buổi lễ ngay tại trường.</span>
+                            </li>
+                            <li>
+                                <span class="bullet">🏛️</span>
+                                <span><strong>Bãi giữ xe Cung Văn hóa Lao Động</strong>: Cách trường chỉ <strong>350m</strong> (khoảng 4 phút đi bộ). Vị trí gửi xe rộng rãi, thuận tiện di chuyển.</span>
+                            </li>
+                            <li>
+                                <span class="bullet">🌳</span>
+                                <span><strong>Bãi giữ xe Công viên Tao Đàn</strong>: Cách trường chỉ <strong>300m</strong> (khoảng 3 phút đi bộ). Điểm đỗ xe thoáng mát, an tâm.</span>
+                            </li>
+                            <li>
+                                <span class="bullet font-warning">⚠️</span>
+                                <span class="text-warning"><strong>Lưu ý quan trọng</strong>: Một số điểm giữ xe tự phát quanh trường có thể thu phí cao hơn. Mọi người nhớ chuẩn bị một ít tiền mặt để thuận tiện gửi xe nhé.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- FOOTER CARD SIGNATURE -->
+                <footer class="card-footer text-center">
+                    <p class="footer-greeting">Rất hân hạnh được đón tiếp quý khách!</p>
+                    <p class="footer-copyright">&copy; 2026 Nguyễn Minh Khang. Thiết kế với 💛</p>
+                    
+                    <button class="btn btn-outline btn-share" id="share-btn">
+                        <svg viewBox="0 0 24 24" class="btn-icon" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                            <polyline points="16 6 12 2 8 6"></polyline>
+                            <line x1="12" y1="2" x2="12" y2="15"></line>
+                        </svg>
+                        Chia sẻ liên kết thiệp mời
+                    </button>
+                </footer>
+            </article>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">Đã sao chép liên kết vào bộ nhớ tạm!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
